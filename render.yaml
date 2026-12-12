@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: tianqiong-fps
+    runtime: node
+    plan: free
+    buildCommand: base64 -d server.b64 | gunzip > server.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /api/info
